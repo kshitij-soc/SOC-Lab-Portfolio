@@ -1,0 +1,12 @@
+Timestamp:2026-12-28 10:15:34|EventID:1|Image:C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe|User:KSHITIJ\kshit|CommandLine:"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -EncodedCommand dwBoAG8AYQBtAGkA|SourceIP:-|DestinationIP:-|Account:KSHITIJ\kshit|Status:-
+Timestamp:2026-12-28 10:15:35|EventID:4720|Image:-|User:kshit|CommandLine:-|SourceIP:-|DestinationIP:-|Account:socv2test|Status:Success
+Timestamp:2026-12-28 10:15:35|EventID:1|Image:C:\Windows\System32\schtasks.exe|User:KSHITIJ\kshit|CommandLine:"C:\WINDOWS\system32\schtasks.exe" /create /tn socv2task /tr "cmd.exe /c whoami" /sc once /st 23:59|SourceIP:-|DestinationIP:-|Account:KSHITIJ\kshit|Status:-
+Timestamp:2026-12-28 10:15:35|EventID:13|Image:C:\WINDOWS\system32\reg.exe|User:KSHITIJ\kshit|CommandLine:HKU\S-1-5-21-REDACTED-1001\Software\Microsoft\Windows\CurrentVersion\Run\socv2run = cmd.exe /c whoami|SourceIP:-|DestinationIP:-|Account:KSHITIJ\kshit|Status:-
+Timestamp:2026-12-28 10:15:35|EventID:4625|Image:-|User:kshit|CommandLine:-|SourceIP:-|DestinationIP:-|Account:socv2fake|Status:Failure
+Timestamp:2026-12-28 10:15:50|EventID:4625|Image:-|User:kshit|CommandLine:-|SourceIP:-|DestinationIP:-|Account:socv2fake|Status:Failure
+Timestamp:2026-12-28 10:15:52|EventID:4625|Image:-|User:kshit|CommandLine:-|SourceIP:-|DestinationIP:-|Account:socv2fake|Status:Failure
+Timestamp:2026-12-28 10:15:54|EventID:4625|Image:-|User:kshit|CommandLine:-|SourceIP:-|DestinationIP:-|Account:socv2fake|Status:Failure
+Timestamp:2026-12-28 10:15:56|EventID:4625|Image:-|User:kshit|CommandLine:-|SourceIP:-|DestinationIP:-|Account:socv2fake|Status:Failure
+Timestamp:2026-12-28 10:15:58|EventID:4625|Image:-|User:kshit|CommandLine:-|SourceIP:-|DestinationIP:-|Account:socv2fake|Status:Failure
+Timestamp:2026-12-28 10:16:00|EventID:4625|Image:-|User:kshit|CommandLine:-|SourceIP:-|DestinationIP:-|Account:socv2fake|Status:Failure
+Timestamp:2026-12-28 10:16:02|EventID:4625|Image:-|User:kshit|CommandLine:-|SourceIP:-|DestinationIP:-|Account:socv2fake|Status:Failure

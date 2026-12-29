@@ -1,0 +1,34 @@
+name: checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install pyyaml pysigma pysigma-backend-splunk pysigma-pipeline-sysmon pysigma-pipeline-windows
+      - name: Sigma rule tests
+        run: python phase2-splunk-detection-lab/detections/sigma/test_rules.py
+      - name: Sigma rules compile to Splunk
+        run: python phase2-splunk-detection-lab/detections/sigma/convert_rules.py
+      - name: Analyzer sample run
+        run: |
+          python phase1-endpoint-correlation-lab/SOC_Incident_Analyzer/main.py \
+            --input phase1-endpoint-correlation-lab/SOC_Incident_Analyzer/sample_logs.txt \
+            --report /tmp/report.txt | tee /tmp/out.txt
+          grep -q "9 incidents" /tmp/out.txt
+      - name: Splunk to analyzer pipeline
+        run: |
+          python phase3-automation/splunk-to-analyzer/splunk_to_analyzer.py \
+            phase3-automation/splunk-to-analyzer/sample_splunk_export.csv \
+            -o /tmp/events.txt --analyze --report /tmp/report2.txt | tee /tmp/out2.txt
+          grep -q "5 incidents" /tmp/out2.txt
+      - name: Phishing triage
+        run: |
+          python phase3-automation/phishing-triage/phish_triage.py phase3-automation/phishing-triage/sample_phishing.eml | grep -q "LIKELY PHISHING"
+          python phase3-automation/phishing-triage/phish_triage.py phase3-automation/phishing-triage/sample_benign.eml | grep -q "LOW RISK"

@@ -1,0 +1,25 @@
+title: Run Key Value Set
+id: 2a1d83ee-02ba-4e70-990d-4a4b518f5772
+status: experimental
+description: Detects a value written under a CurrentVersion\\Run key, excluding Microsoft Edge's own auto-launch entry.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: Kshitij Rajesh Randhire
+date: 2026/12/29
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1547.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection:
+        TargetObject|contains: '\CurrentVersion\Run'
+    filter_edge:
+        Image|endswith: '\Microsoft\Edge\Application\msedge.exe'
+        TargetObject|contains: '\Run\MicrosoftEdgeAutoLaunch_'
+    condition: selection and not filter_edge
+falsepositives:
+    - Updaters and chat apps that register themselves at startup
+level: medium

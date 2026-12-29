@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+phase1-endpoint-correlation-lab/SOC_Incident_Analyzer/incident_report.txt
+*.exe
+~$*
+Thumbs.db

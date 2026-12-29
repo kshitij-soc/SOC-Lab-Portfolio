@@ -1,0 +1,30 @@
+From: "Example Co Newsletter" <news@newsletter.example.org>
+To: employee@company.example
+Return-Path: <news@newsletter.example.org>
+Subject: December product update
+Date: Fri, 25 Dec 2026 10:00:00 +0530
+Authentication-Results: mx.company.example; spf=pass
+ smtp.mailfrom=newsletter.example.org; dkim=pass
+ header.d=newsletter.example.org; dmarc=pass
+ header.from=newsletter.example.org
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============4110364023510085538=="
+
+--===============4110364023510085538==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Here is what shipped this month. Read more: https://newsletter.example.org/up=
+dates/december
+
+--===============4110364023510085538==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Here is what shipped this month.</p><a href=3D"https://newslet=
+ter.example.org/updates/december">https://newsletter.example.org/updates/dece=
+mber</a></body></html>
+
+--===============4110364023510085538==--

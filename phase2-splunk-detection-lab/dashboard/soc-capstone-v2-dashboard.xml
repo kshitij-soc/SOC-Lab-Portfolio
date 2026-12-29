@@ -1,0 +1,39 @@
+<dashboard version="1.1">
+  <label>SOC Capstone v2</label>
+  <row>
+    <panel>
+      <title>Alerts fired by detection</title>
+      <chart>
+        <search>
+          <query>index=_internal sourcetype=scheduler savedsearch_name="T1*" result_count&gt;0 | stats count AS times_fired by savedsearch_name</query>
+          <earliest>-24h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Alert history</title>
+      <table>
+        <search>
+          <query>index=_internal sourcetype=scheduler savedsearch_name="T1*" result_count&gt;0 | sort - _time | table _time savedsearch_name result_count</query>
+          <earliest>-24h</earliest>
+          <latest>now</latest>
+        </search>
+      </table>
+    </panel>
+    <panel>
+      <title>Events by log source</title>
+      <chart>
+        <search>
+          <query>index=win | stats count by source</query>
+          <earliest>-24h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+      </chart>
+    </panel>
+  </row>
+</dashboard>

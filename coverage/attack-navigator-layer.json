@@ -1,0 +1,70 @@
+{
+  "name": "SOC Lab Portfolio coverage",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques covered by the analyzer (Phase 1) and the Splunk alerts (Phase 2). Score 2 = covered in both phases, 1 = one phase.",
+  "gradient": {
+    "colors": [
+      "#d7ecd9",
+      "#2e8b57"
+    ],
+    "minValue": 1,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "label": "One phase",
+      "color": "#d7ecd9"
+    },
+    {
+      "label": "Both phases",
+      "color": "#2e8b57"
+    }
+  ],
+  "techniques": [
+    {
+      "techniqueID": "T1046",
+      "score": 1,
+      "comment": "Network scan flagged by the analyzer"
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 2,
+      "comment": "Analyzer flags PowerShell; Splunk alert for encoded commands"
+    },
+    {
+      "techniqueID": "T1059.003",
+      "score": 1,
+      "comment": "Analyzer flags cmd.exe"
+    },
+    {
+      "techniqueID": "T1071.001",
+      "score": 1,
+      "comment": "Analyzer flags outbound C2 callback"
+    },
+    {
+      "techniqueID": "T1110",
+      "score": 2,
+      "comment": "Analyzer flags failed logon bursts; Splunk alert for 5+ failures"
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 1,
+      "comment": "Splunk alert for new local user"
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 1,
+      "comment": "Splunk alert for schtasks /create"
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 2,
+      "comment": "Analyzer flags Run key changes; Splunk alert (tuned)"
+    }
+  ]
+}

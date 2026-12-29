@@ -1,0 +1,25 @@
+title: Encoded PowerShell Command Line
+id: bd9dc879-4524-4081-861d-92a6f11e20a6
+status: experimental
+description: Detects powershell.exe or pwsh.exe started with a Base64 argument, including the short forms -e and -enc.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: Kshitij Rajesh Randhire
+date: 2026/12/29
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_cli:
+        CommandLine|re: '(?i)\s[-/]e(c|n[a-z]*)?\s+[A-Za-z0-9+/=]{16,}'
+    condition: selection_img and selection_cli
+falsepositives:
+    - Admin tools and deployment scripts that pass encoded commands
+level: medium

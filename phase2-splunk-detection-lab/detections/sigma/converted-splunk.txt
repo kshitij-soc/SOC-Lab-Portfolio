@@ -1,0 +1,20 @@
+# win_encoded_powershell.yml
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 (Image IN ("*\\powershell.exe", "*\\pwsh.exe"))
+| regex CommandLine="(?i)\\s[-/]e(c|n[a-z]*)?\\s+[A-Za-z0-9+/=]{16,}"
+
+# win_failed_logons_bruteforce.yml
+source="WinEventLog:Security" EventCode=4625
+
+| bin _time span=5m
+| stats count as event_count by _time TargetUserName
+
+| search event_count >= 5
+
+# win_new_local_user.yml
+source="WinEventLog:Security" EventCode=4720
+
+# win_run_key_persistence.yml
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=13 TargetObject="*\\CurrentVersion\\Run*" NOT (Image="*\\Microsoft\\Edge\\Application\\msedge.exe" TargetObject="*\\Run\\MicrosoftEdgeAutoLaunch_*")
+
+# win_schtasks_create.yml
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\schtasks.exe" CommandLine="*/create*"

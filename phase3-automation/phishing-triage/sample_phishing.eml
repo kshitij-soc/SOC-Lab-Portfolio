@@ -1,0 +1,50 @@
+From: "Microsoft 365 Support" <no-reply@micros0ft-secure.example>
+To: employee@company.example
+Reply-To: helpdesk@mail-verify.example
+Return-Path: <bounce@bulkmailer.example>
+Subject: Action required: your password expires within 24 hours
+Date: Mon, 28 Dec 2026 09:12:44 +0530
+Message-ID: <7f3a@bulkmailer.example>
+Received: from mail.bulkmailer.example (mail.bulkmailer.example
+ [203.0.113.45]) by mx.company.example with ESMTP; Mon, 28 Dec 2026 09:12:50
+ +0530
+Authentication-Results: mx.company.example; spf=fail
+ smtp.mailfrom=bulkmailer.example; dkim=none; dmarc=fail
+ header.from=micros0ft-secure.example
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============1195535633788393031=="
+
+--===============1195535633788393031==
+Content-Type: multipart/alternative;
+ boundary="===============7657539178328547267=="
+
+--===============7657539178328547267==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Your Microsoft 365 password expires within 24 hours. Verify your account now:
+http://micros0ft-secure.example/verify?id=48213
+If you do not act immediately your account will be suspended.
+
+--===============7657539178328547267==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Your Microsoft 365 password expires within 24 hours.</p><p><a =
+href=3D"http://micros0ft-secure.example/verify?id=3D48213">https://login.micr=
+osoftonline.com</a></p><p>Open the attached form to confirm your details.</p>=
+</body></html>
+
+--===============7657539178328547267==--
+
+--===============1195535633788393031==
+Content-Type: text/html
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Password_Update_Form.html"
+MIME-Version: 1.0
+
+PGh0bWw+PGZvcm0gYWN0aW9uPSJodHRwOi8vbWljcm9zMGZ0LXNlY3VyZS5leGFtcGxlL3Bvc3Qi
+PjxpbnB1dCBuYW1lPXB3IHR5cGU9cGFzc3dvcmQ+PC9mb3JtPjwvaHRtbD4=
+
+--===============1195535633788393031==--

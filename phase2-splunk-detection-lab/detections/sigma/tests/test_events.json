@@ -1,0 +1,240 @@
+[
+ {
+  "name": "encoded PowerShell from the lab run is detected",
+  "rule": "win_encoded_powershell.yml",
+  "expect": true,
+  "events": [
+   {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -EncodedCommand dwBoAG8AYQBtAGkA"
+   }
+  ]
+ },
+ {
+  "name": "short form -enc is detected",
+  "rule": "win_encoded_powershell.yml",
+  "expect": true,
+  "events": [
+   {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -enc dwBoAG8AYQBtAGkAZABvAG4AZQA="
+   }
+  ]
+ },
+ {
+  "name": "ordinary PowerShell is not detected",
+  "rule": "win_encoded_powershell.yml",
+  "expect": false,
+  "events": [
+   {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command Get-Date"
+   }
+  ]
+ },
+ {
+  "name": "encoded argument on another program is not detected",
+  "rule": "win_encoded_powershell.yml",
+  "expect": false,
+  "events": [
+   {
+    "Image": "C:\\Windows\\System32\\cmd.exe",
+    "CommandLine": "cmd.exe /c echo -enc dwBoAG8AYQBtAGkA"
+   }
+  ]
+ },
+ {
+  "name": "local account creation is detected",
+  "rule": "win_new_local_user.yml",
+  "expect": true,
+  "events": [
+   {
+    "EventID": 4720,
+    "TargetUserName": "socv2test"
+   }
+  ]
+ },
+ {
+  "name": "successful logon is not detected",
+  "rule": "win_new_local_user.yml",
+  "expect": false,
+  "events": [
+   {
+    "EventID": 4624,
+    "TargetUserName": "kshit"
+   }
+  ]
+ },
+ {
+  "name": "schtasks /create is detected",
+  "rule": "win_schtasks_create.yml",
+  "expect": true,
+  "events": [
+   {
+    "Image": "C:\\WINDOWS\\system32\\schtasks.exe",
+    "CommandLine": "\"C:\\WINDOWS\\system32\\schtasks.exe\" /create /tn socv2task /tr \"cmd.exe /c whoami\" /sc once /st 23:59"
+   }
+  ]
+ },
+ {
+  "name": "schtasks /delete is not detected",
+  "rule": "win_schtasks_create.yml",
+  "expect": false,
+  "events": [
+   {
+    "Image": "C:\\WINDOWS\\system32\\schtasks.exe",
+    "CommandLine": "\"C:\\WINDOWS\\system32\\schtasks.exe\" /delete /tn socv2task /f"
+   }
+  ]
+ },
+ {
+  "name": "Run key written by reg.exe is detected",
+  "rule": "win_run_key_persistence.yml",
+  "expect": true,
+  "events": [
+   {
+    "Image": "C:\\WINDOWS\\system32\\reg.exe",
+    "TargetObject": "HKU\\S-1-5-21-REDACTED-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\socv2run"
+   }
+  ]
+ },
+ {
+  "name": "Edge auto-launch entry is filtered out",
+  "rule": "win_run_key_persistence.yml",
+  "expect": false,
+  "events": [
+   {
+    "Image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "TargetObject": "HKU\\S-1-5-21-REDACTED-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\MicrosoftEdgeAutoLaunch_BD5EF61E62492D41CCF2EA04622D671F"
+   }
+  ]
+ },
+ {
+  "name": "8 failed logons for one account in 30 seconds are detected",
+  "rule": "win_failed_logons_bruteforce.yml",
+  "expect": true,
+  "events": [
+   {
+    "time": "2026-12-28T10:15:35",
+    "EventID": 4625,
+    "TargetUserName": "socv2fake"
+   },
+   {
+    "time": "2026-12-28T10:15:50",
+    "EventID": 4625,
+    "TargetUserName": "socv2fake"
+   },
+   {
+    "time": "2026-12-28T10:15:52",
+    "EventID": 4625,
+    "TargetUserName": "socv2fake"
+   },
+   {
+    "time": "2026-12-28T10:15:54",
+    "EventID": 4625,
+    "TargetUserName": "socv2fake"
+   },
+   {
+    "time": "2026-12-28T10:15:56",
+    "EventID": 4625,
+    "TargetUserName": "socv2fake"
+   },
+   {
+    "time": "2026-12-28T10:15:58",
+    "EventID": 4625,
+    "TargetUserName": "socv2fake"
+   },
+   {
+    "time": "2026-12-28T10:16:00",
+    "EventID": 4625,
+    "TargetUserName": "socv2fake"
+   },
+   {
+    "time": "2026-12-28T10:16:02",
+    "EventID": 4625,
+    "TargetUserName": "socv2fake"
+   }
+  ]
+ },
+ {
+  "name": "one failed logon is not detected",
+  "rule": "win_failed_logons_bruteforce.yml",
+  "expect": false,
+  "events": [
+   {
+    "time": "2026-12-28T04:08:40",
+    "EventID": 4625,
+    "TargetUserName": "-"
+   }
+  ]
+ },
+ {
+  "name": "5 failures spread over an hour are not detected",
+  "rule": "win_failed_logons_bruteforce.yml",
+  "expect": false,
+  "events": [
+   {
+    "time": "2026-12-28T01:00:00",
+    "EventID": 4625,
+    "TargetUserName": "kshit"
+   },
+   {
+    "time": "2026-12-28T02:00:00",
+    "EventID": 4625,
+    "TargetUserName": "kshit"
+   },
+   {
+    "time": "2026-12-28T03:00:00",
+    "EventID": 4625,
+    "TargetUserName": "kshit"
+   },
+   {
+    "time": "2026-12-28T04:00:00",
+    "EventID": 4625,
+    "TargetUserName": "kshit"
+   },
+   {
+    "time": "2026-12-28T05:00:00",
+    "EventID": 4625,
+    "TargetUserName": "kshit"
+   }
+  ]
+ },
+ {
+  "name": "failures spread across different accounts are not detected",
+  "rule": "win_failed_logons_bruteforce.yml",
+  "expect": false,
+  "events": [
+   {
+    "time": "2026-12-28T10:15:00",
+    "EventID": 4625,
+    "TargetUserName": "user0"
+   },
+   {
+    "time": "2026-12-28T10:15:01",
+    "EventID": 4625,
+    "TargetUserName": "user1"
+   },
+   {
+    "time": "2026-12-28T10:15:02",
+    "EventID": 4625,
+    "TargetUserName": "user2"
+   },
+   {
+    "time": "2026-12-28T10:15:03",
+    "EventID": 4625,
+    "TargetUserName": "user3"
+   },
+   {
+    "time": "2026-12-28T10:15:04",
+    "EventID": 4625,
+    "TargetUserName": "user4"
+   },
+   {
+    "time": "2026-12-28T10:15:05",
+    "EventID": 4625,
+    "TargetUserName": "user5"
+   }
+  ]
+ }
+]

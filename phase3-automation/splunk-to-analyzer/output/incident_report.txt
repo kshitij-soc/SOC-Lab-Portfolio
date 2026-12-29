@@ -1,0 +1,488 @@
+══════════════════════════════════════════════════════════════════════
+═════════  SOC INCIDENT ANALYZER v3.0  ──  INCIDENT REPORT  ══════════
+═════════  CONFIDENTIAL – FOR AUTHORIZED SOC PERSONNEL ONLY  ═════════
+══════════════════════════════════════════════════════════════════════
+
+  Report Generated        : 2026-12-29 02:26:05
+  Prepared By             : SOC Incident Analyzer v3.0 (Automated)
+  Classification          : CONFIDENTIAL
+  Logs Processed          : 12
+  Incidents Detected      : 5
+  Overall Risk Level      : HIGH
+  Overall Risk Score      : 60/100
+  Highest Severity        : Critical
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  1. EXECUTIVE SUMMARY
+──────────────────────────────────────────────────────────────────────
+  This investigation analysed 12 log entries from Windows and Sysmon
+  sources. The analysis identified 5 security incident(s) spanning 4
+  attack category/categories. The highest severity observed was
+  'Critical'. The environment's overall risk score is 60/100, placing
+  it at HIGH risk level.
+
+  Severity Distribution:
+    Critical : 1
+    High     : 3
+    Medium   : 1
+    Low      : 0
+    Total    : 5
+
+  Attack Categories Detected:
+    ● Account Creation
+    ● Credential Access
+    ● Process Creation
+    ● Registry Modification
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  2. INVESTIGATION OVERVIEW
+──────────────────────────────────────────────────────────────────────
+
+  Scope:
+    ● Log sources analysed : Windows Event Log, Sysmon
+   ● Total log entries    : 12
+   ● Total incidents      : 5
+
+  MITRE ATT&CK Techniques Observed:
+    ● T1053.005      Scheduled Task                 (1 event(s))
+    ● T1059.001      PowerShell                     (1 event(s))
+    ● T1110          Brute Force                    (1 event(s))
+    ● T1136.001      Create Account: Local Account  (1 event(s))
+    ● T1547.001      Registry Run Keys / Startup Folder (1 event(s))
+
+  Incident Status Summary:
+    Open         : 5
+    Investigating: 0
+    Closed       : 0
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  3. ATTACK NARRATIVE
+──────────────────────────────────────────────────────────────────────
+
+  The following narrative describes the attack story as reconstructed
+  from correlated log evidence.
+
+  [Credential Attack] At 2026-12-28 10:15:35, 8 failed authentication attempts were recorded for account 'socv2fake' from -. This is consistent with brute force (T1110).
+  [Execution] At 2026-12-28 10:15:34, 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe' was executed by 'KSHITIJ\kshit'. Technique: T1059.001 (PowerShell). Severity: High.
+
+  Timeline Chain Assessment:
+    Cluster 1: Possible Brute Force / Credential Attack
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  4. ATTACK TIMELINE
+──────────────────────────────────────────────────────────────────────
+
+  Cluster 1: Possible Brute Force / Credential Attack
+  ────────────────────────────────────────────────────────────
+  [Process Creation]
+    2026-12-28 10:15:34  →  PowerShell  [High]
+       cmd: "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -EncodedCo
+  [Credential Access]
+    2026-12-28 10:15:35  →  Brute Force  [Critical]
+  [Account Creation]
+    2026-12-28 10:15:35  →  Create Account: Local Account  [High]
+  [Process Creation]
+    2026-12-28 10:15:35  →  Scheduled Task  [Medium]
+       cmd: "C:\WINDOWS\system32\schtasks.exe" /create /tn socv2task /tr "cmd.exe 
+  [Registry Modification]
+    2026-12-28 10:15:35  →  Registry Run Keys / Startup Folder  [High]
+       cmd: HKU\S-1-5-21-REDACTED-1001\Software\Microsoft\Windows\CurrentVersion\R
+
+  Assessment: Possible Brute Force / Credential Attack
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  5. INCIDENT SUMMARY
+──────────────────────────────────────────────────────────────────────
+
+  INC-0001  [HIGH]  2026-12-28 10:15:34
+  ────────────────────────────────────────────────────────────
+  Technique   : T1059.001 – PowerShell
+  Tactic      : Execution
+  Category    : Process Creation
+  Confidence  : 89%
+  Risk Score  : 54/100
+  Status      : OPEN
+  Event Count : 1
+  Source IP   : -
+  Dest IP     : -
+  Username    : KSHITIJ\kshit
+  Process     : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  Command     : "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -EncodedCo
+
+  Description: PowerShell was executed. Encoded or hidden commands
+  (-enc, -nop, -w hidden) are strong indicators of malicious scripting
+  activity.
+  Rec: Decode the base64 command. Review PowerShell logs (Event
+  4103/4104). Block if policy violation; escalate to Tier-2 if
+  encoded.
+
+  INC-0013  [CRITICAL]  2026-12-28 10:15:35
+  ────────────────────────────────────────────────────────────
+  Technique   : T1110 – Brute Force
+  Tactic      : Credential Access
+  Category    : Credential Access
+  Confidence  : 96%
+  Risk Score  : 74/100
+  Status      : OPEN
+  Event Count : 8
+  Source IP   : -
+  Dest IP     : -
+  Username    : socv2fake
+  Process     : -
+
+  Description: 8 consecutive failed logon attempts for account
+  'socv2fake' from - within seconds — strong indicator of brute force
+  or credential stuffing attack (T1110).
+  Rec: Lock or monitor the targeted account immediately. Enable MFA on
+  all privileged accounts. Block the source IP at the perimeter
+  firewall. Review source IP in threat intelligence. Check for a
+  subsequent successful logon — may indicate compromise.
+
+  INC-0002  [HIGH]  2026-12-28 10:15:35
+  ────────────────────────────────────────────────────────────
+  Technique   : T1136.001 – Create Account: Local Account
+  Tactic      : Unknown
+  Category    : Account Creation
+  Confidence  : 77%
+  Risk Score  : 44/100
+  Status      : OPEN
+  Event Count : 1
+  Source IP   : -
+  Dest IP     : -
+  Username    : kshit
+  Process     : -
+
+  Description: A local user account was created (Windows Security
+  event 4720). New accounts are a common way to keep access to a
+  machine.
+  Rec: Confirm who created the account and whether it was approved.
+  Check group membership (event 4732) and any logons by the new
+  account. Disable it if unexplained.
+
+  INC-0003  [MEDIUM]  2026-12-28 10:15:35
+  ────────────────────────────────────────────────────────────
+  Technique   : T1053.005 – Scheduled Task
+  Tactic      : Unknown
+  Category    : Process Creation
+  Confidence  : 69%
+  Risk Score  : 33/100
+  Status      : OPEN
+  Event Count : 1
+  Source IP   : -
+  Dest IP     : -
+  Username    : KSHITIJ\kshit
+  Process     : C:\Windows\System32\schtasks.exe
+  Command     : "C:\WINDOWS\system32\schtasks.exe" /create /tn socv2task /tr "cmd.exe 
+
+  Description: schtasks.exe was used to create a scheduled task.
+  Attackers use scheduled tasks to run code later or to survive a
+  reboot.
+  Rec: Read the task name, program and schedule. Check the program is
+  signed and expected. Find the process that created the task. Delete
+  the task after saving its definition.
+
+  INC-0004  [HIGH]  2026-12-28 10:15:35
+  ────────────────────────────────────────────────────────────
+  Technique   : T1547.001 – Registry Run Keys / Startup Folder
+  Tactic      : Unknown
+  Category    : Registry Modification
+  Confidence  : 82%
+  Risk Score  : 46/100
+  Status      : OPEN
+  Event Count : 1
+  Source IP   : -
+  Dest IP     : -
+  Username    : KSHITIJ\kshit
+  Process     : C:\WINDOWS\system32\reg.exe
+  Command     : HKU\S-1-5-21-REDACTED-1001\Software\Microsoft\Windows\CurrentVersion\R
+
+  Description: A value was written under a CurrentVersion\Run key
+  (Sysmon event 13). Anything stored there starts when the user logs
+  on.
+  Rec: Check the file the value points to: path, signature and age.
+  Remove the value after saving a copy as evidence and scan the file.
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  6. MITRE ATT&CK MAPPING
+──────────────────────────────────────────────────────────────────────
+
+  Technique  : T1053.005 – Scheduled Task
+  Tactic     : Unknown
+  Count      : 1 incident(s)
+  Description: No description available.
+
+  Technique  : T1059.001 – PowerShell
+  Tactic     : Execution
+  Count      : 1 incident(s)
+  Description: Adversaries abuse PowerShell commands and scripts;
+  encoded commands evade detection.
+
+  Technique  : T1110 – Brute Force
+  Tactic     : Credential Access
+  Count      : 1 incident(s)
+  Description: Adversaries try to gain access by guessing or
+  brute-forcing credentials.
+
+  Technique  : T1136.001 – Create Account: Local Account
+  Tactic     : Unknown
+  Count      : 1 incident(s)
+  Description: No description available.
+
+  Technique  : T1547.001 – Registry Run Keys / Startup Folder
+  Tactic     : Unknown
+  Count      : 1 incident(s)
+  Description: No description available.
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  7. INDICATORS OF COMPROMISE (IOC)
+──────────────────────────────────────────────────────────────────────
+
+  Total IOCs: 7
+
+  IP ADDRESSES [0]:
+    None detected.
+
+  USERS [4]:
+    ● KSHITIJ\kshit
+    ● kshit
+    ● socv2fake
+    ● socv2test
+
+  PROCESSES [3]:
+    ● C:\WINDOWS\system32\reg.exe
+    ● C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    ● C:\Windows\System32\schtasks.exe
+
+  HOSTNAMES [0]:
+    None detected.
+
+  DOMAINS [0]:
+    None detected.
+
+  HASHES [0]:
+    None detected.
+
+  SUSPICIOUS COMMAND LINES [3]:
+    ● "C:\WINDOWS\system32\schtasks.exe" /create /tn socv2task /tr "cmd.exe /c wh
+    ● "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -EncodedCommand
+    ● HKU\S-1-5-21-REDACTED-1001\Software\Microsoft\Windows\CurrentVersion\Run\so
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  8. EVIDENCE COLLECTED
+──────────────────────────────────────────────────────────────────────
+
+  INC-0001  [High]  PowerShell
+    Evidence #1
+      Timestamp     : 2026-12-28 10:15:34
+      Event ID      : 1
+      MITRE         : T1059.001 – PowerShell
+      Matched Rule  : T1059.001 – PowerShell
+      IOC           : User:KSHITIJ\kshit, Process:C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+      Reason : PowerShell was executed. Encoded or hidden commands
+      (-enc, -nop, -w hidden) are strong indicators of malicious
+      scripting activity.
+      Raw Log       : Timestamp:2026-12-28 10:15:34|EventID:1|Image:C:\Windows\System32\WindowsPo
+
+  INC-0013  [Critical]  Brute Force
+    Evidence #1
+      Timestamp     : 2026-12-28 10:15:35
+      Event ID      : 4625
+      MITRE         : T1110 – Brute Force
+      Matched Rule  : T1110 – Brute Force
+      IOC           : User:socv2fake
+      Reason : 8 consecutive failed logon attempts for account
+      'socv2fake' from - within seconds — strong indicator of brute
+      force or credential stuffing attack (T1110).
+      Raw Log       : Brute force cluster: 8 failures for 'socv2fake' from -
+
+  INC-0002  [High]  Create Account: Local Account
+    Evidence #1
+      Timestamp     : 2026-12-28 10:15:35
+      Event ID      : 4720
+      MITRE         : T1136.001 – Create Account: Local Account
+      Matched Rule  : T1136.001 – Create Account: Local Account
+      IOC           : User:kshit
+      Reason : A local user account was created (Windows Security
+      event 4720). New accounts are a common way to keep access to a
+      machine.
+      Raw Log       : Timestamp:2026-12-28 10:15:35|EventID:4720|Image:-|User:kshit|CommandLine:-
+
+  INC-0003  [Medium]  Scheduled Task
+    Evidence #1
+      Timestamp     : 2026-12-28 10:15:35
+      Event ID      : 1
+      MITRE         : T1053.005 – Scheduled Task
+      Matched Rule  : T1053.005 – Scheduled Task
+      IOC           : User:KSHITIJ\kshit, Process:C:\Windows\System32\schtasks.exe
+      Reason : schtasks.exe was used to create a scheduled task.
+      Attackers use scheduled tasks to run code later or to survive a
+      reboot.
+      Raw Log       : Timestamp:2026-12-28 10:15:35|EventID:1|Image:C:\Windows\System32\schtasks.
+
+  INC-0004  [High]  Registry Run Keys / Startup Folder
+    Evidence #1
+      Timestamp     : 2026-12-28 10:15:35
+      Event ID      : 13
+      MITRE         : T1547.001 – Registry Run Keys / Startup Folder
+      Matched Rule  : T1547.001 – Registry Run Keys / Startup Folder
+      IOC           : User:KSHITIJ\kshit, Process:C:\WINDOWS\system32\reg.exe
+      Reason : A value was written under a CurrentVersion\Run key
+      (Sysmon event 13). Anything stored there starts when the user
+      logs on.
+      Raw Log       : Timestamp:2026-12-28 10:15:35|EventID:13|Image:C:\WINDOWS\system32\reg.exe|
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  9. RISK ASSESSMENT
+──────────────────────────────────────────────────────────────────────
+
+  Overall Risk Score : 60/100
+  Risk Level         : HIGH
+  Gauge              : [████████████████████████░░░░░░░░░░░░░░░░]
+  Avg Incident Score : 50/100
+
+  Risk Score Methodology:
+    Each incident score (0–100) is calculated from:
+      ● Severity weight      (max 60 pts)
+      ● Confidence factor    (scales base score)
+      ● IOC/evidence count   (max 20 pts)
+      ● MITRE mapping        (max 10 pts)
+      ● Indicator signals    (max 10 pts)
+    Organisation score = weighted average × breadth factor (capped at 100).
+
+  Risk Level Thresholds:
+    LOW      (0–25):   Minimal activity; routine monitoring.
+    MEDIUM  (26–50):   Moderate activity; investigate priority alerts.
+    HIGH    (51–75):   Significant activity; immediate triage required.
+    CRITICAL (76–100): Active attack likely; escalate now.
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  10. CONTAINMENT ACTIONS
+──────────────────────────────────────────────────────────────────────
+
+  Immediate containment steps based on detected incidents:
+
+  1. ISOLATE the affected host(s) from the network immediately.
+     Remove network cable or quarantine via EDR/NAC.
+  2. LOCK or RESET all compromised accounts.
+     Disable the targeted account(s) pending investigation.
+  3. BLOCK the identified source IP(s) at the perimeter firewall.
+  5. TERMINATE any malicious processes still running.
+     Identify and suspend related scheduled tasks.
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  11. ERADICATION ACTIONS
+──────────────────────────────────────────────────────────────────────
+
+  Steps to remove attacker presence from the environment:
+
+  1. SCAN the affected host(s) with an up-to-date antivirus/EDR solution.
+  2. REVIEW and REMOVE any persistence mechanisms:
+     ● Registry Run keys (HKCU/HKLM\...\CurrentVersion\Run)
+     ● Scheduled tasks, services, or startup folder entries.
+  3. REMOVE any malicious files or tools dropped by the attacker.
+     Hash and preserve copies for forensic evidence before deletion.
+  4. PATCH any vulnerabilities exploited during the incident.
+  5. RESET all potentially compromised credentials including service accounts.
+  6. REVIEW and REVOKE any access tokens or sessions established by the attacker.
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  12. RECOVERY ACTIONS
+──────────────────────────────────────────────────────────────────────
+
+  Steps to restore operations safely:
+
+  1. VERIFY the affected system is clean before returning to production.
+     Obtain sign-off from the SOC team lead or IR manager.
+  2. RESTORE from a clean backup if system integrity is uncertain.
+  3. MONITOR the affected host(s) closely for 72 hours post-recovery.
+  4. RE-ENABLE affected accounts only after credentials have been reset.
+  5. VALIDATE security controls are functioning correctly (firewall, EDR, logging).
+  6. COMMUNICATE recovery status to affected stakeholders.
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  13. LESSONS LEARNED
+──────────────────────────────────────────────────────────────────────
+
+  Key observations from this investigation:
+
+  ● Brute force activity was observed. Enforce account lockout policy (5 failures / 15-minute window) and enable MFA on all accounts.
+  ● Suspicious process execution was detected. Implement application whitelisting or AppLocker policies to restrict unauthorised execution.
+  ● The high risk level suggests insufficient detection capability. Review SIEM alert thresholds and ensure all endpoints are enrolled in EDR.
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  14. RECOMMENDATIONS
+──────────────────────────────────────────────────────────────────────
+
+  1. Lock or monitor the targeted account immediately. Enable MFA on
+  all privileged accounts. Block the source IP at the perimeter
+  firewall. Review source IP in threat intelligence. Check for a
+  subsequent successful logon — may indicate compromise.
+
+  2. Decode the base64 command. Review PowerShell logs (Event
+  4103/4104). Block if policy violation; escalate to Tier-2 if
+  encoded.
+
+  3. Confirm who created the account and whether it was approved.
+  Check group membership (event 4732) and any logons by the new
+  account. Disable it if unexplained.
+
+  4. Check the file the value points to: path, signature and age.
+  Remove the value after saving a copy as evidence and scan the file.
+
+  5. Read the task name, program and schedule. Check the program is
+  signed and expected. Find the process that created the task. Delete
+  the task after saving its definition.
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════════════════════════════════════════════════
+  15. CONCLUSION
+──────────────────────────────────────────────────────────────────────
+
+  This investigation identified 5 security incident(s), including 1
+  Critical and 3 High severity events. Attack activity spanned the
+  following categories: Account Creation, Credential Access, Process
+  Creation, Registry Modification. The overall environment risk level
+  is assessed as HIGH.
+
+  All containment, eradication, and recovery actions listed in this
+  report should be actioned and prioritised according to incident
+  severity. High and Critical incidents should be escalated to Tier-2
+  immediately.
+
+  This report was generated automatically by SOC Incident Analyzer
+  v3.0. It must be reviewed by a qualified SOC analyst before
+  distribution. Preserve all evidence and log files for potential
+  legal proceedings.
+
+──────────────────────────────────────────────────────────────────────
+
+══════════════════════════  END OF REPORT  ═══════════════════════════
+══════════════════════════════════════════════════════════════════════

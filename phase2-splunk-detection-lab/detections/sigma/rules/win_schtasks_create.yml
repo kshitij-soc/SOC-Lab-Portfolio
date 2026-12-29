@@ -1,0 +1,23 @@
+title: Scheduled Task Created With schtasks
+id: 0af552a3-69fe-4727-85b5-257d1209c35f
+status: experimental
+description: Detects schtasks.exe run with the /create switch.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Kshitij Rajesh Randhire
+date: 2026/12/29
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains: '/create'
+    condition: selection
+falsepositives:
+    - Installers and administrators creating legitimate tasks
+level: medium

@@ -1,0 +1,34 @@
+File:        sample_phishing.eml
+From:        Microsoft 365 Support <no-reply@micros0ft-secure.example>
+Reply-To:    helpdesk@mail-verify.example
+Return-Path: <bounce@bulkmailer.example>
+Subject:     Action required: your password expires within 24 hours
+Date:        Mon, 28 Dec 2026 09:12:44 +0530
+
+Authentication: SPF=fail  DKIM=none  DMARC=fail
+
+Links:
+  hxxp://micros0ft-secure[.]example/verify?id=48213
+  hxxps://login[.]microsoftonline[.]com
+  hxxp://micros0ft-secure[.]example/post
+
+Attachments:
+  Password_Update_Form.html  (101 bytes)  sha256=2b3eec51fd92cf5f8a55a972d95245eeb5f702576be9d664e53c3ff3ec6017a4
+
+Findings:
+  +2  SPF result is 'fail'
+  +1  DKIM result is 'none'
+  +2  DMARC result is 'fail'
+  +2  Reply-To domain (mail-verify.example) differs from From domain (micros0ft-secure.example)
+  +1  Return-Path domain (bulkmailer.example) differs from From domain (micros0ft-secure.example)
+  +3  Sender claims to be 'microsoft' but the domain is micros0ft-secure.example
+  +3  Link text shows login.microsoftonline.com but goes to micros0ft-secure[.]example
+  +1  Link micros0ft-secure[.]example is not HTTPS
+  +2  Link host micros0ft-secure[.]example imitates 'microsoft'
+  +2  Attachment Password_Update_Form.html has a risky type (.html)
+  +1  Urgency wording: immediately, within 24 hours, verify your
+
+Score: 20   Verdict: LIKELY PHISHING
+
+Next steps: search all mailboxes for the same sender and subject, find who received and who clicked,
+block the sender and link domains, look up the attachment hash, reset passwords for anyone who entered credentials.

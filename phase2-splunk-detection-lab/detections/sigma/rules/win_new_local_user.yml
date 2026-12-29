@@ -1,0 +1,21 @@
+title: New Local User Account Created
+id: 13845614-395c-4be2-beb9-671d47fe10ad
+status: experimental
+description: Detects creation of a local account (Windows Security event 4720).
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+author: Kshitij Rajesh Randhire
+date: 2026/12/29
+tags:
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+falsepositives:
+    - Approved account creation by an administrator
+level: high

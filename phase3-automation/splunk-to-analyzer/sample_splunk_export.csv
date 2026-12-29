@@ -1,0 +1,368 @@
+_time,source,_raw
+2026-12-28T04:08:40.921+05:30,WinEventLog:Security,"12/28/2026 10:15:35 AM
+LogName=Security
+EventCode=4625
+ComputerName=KSHITIJ
+Keywords=Audit Failure
+Message=An account failed to log on.
+
+Subject:
+	Security ID:		S-1-5-21-REDACTED-1001
+	Account Name:		KSHITIJ$
+	Account Domain:		KSHITIJ
+
+Logon Type:			2
+
+Account For Which Logon Failed:
+	Security ID:		S-1-0-0
+	Account Name:		-
+	Account Domain:		-
+
+Failure Information:
+	Failure Reason:		Unknown user name or bad password.
+
+Process Information:
+	Caller Process Name:	C:\Windows\System32\DriverStore\FileRepository\asussci2.inf_amd64_9dcdc4a5c38592f7\ASUSSoftwareManager\AsusSoftwareManager.exe
+
+Network Information:
+	Workstation Name:	-
+	Source Network Address:	-
+"
+2026-12-28T08:18:04.027+05:30,WinEventLog:Microsoft-Windows-Sysmon/Operational,"12/28/2026 08:18:04 AM
+LogName=Microsoft-Windows-Sysmon/Operational
+EventCode=13
+EventType=4
+ComputerName=KSHITIJ
+SourceName=Microsoft-Windows-Sysmon
+Type=Information
+Message=Registry value set:
+RuleName: -
+EventType: SetValue
+Image: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+TargetObject: HKU\S-1-5-21-REDACTED-1001\Software\Microsoft\Windows\CurrentVersion\Run\MicrosoftEdgeAutoLaunch_BD5EF61E62492D41CCF2EA04622D671F
+Details: ""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" --no-startup-window --win-session-start
+User: KSHITIJ\kshit
+"
+2026-12-28T10:15:34.965+05:30,WinEventLog:Microsoft-Windows-Sysmon/Operational,"12/28/2026 10:15:34 AM
+LogName=Microsoft-Windows-Sysmon/Operational
+EventCode=1
+EventType=4
+ComputerName=KSHITIJ
+SourceName=Microsoft-Windows-Sysmon
+Type=Information
+Message=Process Create:
+RuleName: -
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+CommandLine: ""C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"" -EncodedCommand dwBoAG8AYQBtAGkA
+User: KSHITIJ\kshit
+ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+"
+2026-12-28T10:15:35.025+05:30,WinEventLog:Microsoft-Windows-Sysmon/Operational,"12/28/2026 10:15:35 AM
+LogName=Microsoft-Windows-Sysmon/Operational
+EventCode=1
+EventType=4
+ComputerName=KSHITIJ
+SourceName=Microsoft-Windows-Sysmon
+Type=Information
+Message=Process Create:
+RuleName: -
+Image: C:\Windows\System32\whoami.exe
+CommandLine: ""C:\WINDOWS\system32\whoami.exe""
+User: KSHITIJ\kshit
+ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+"
+2026-12-28T10:15:35.432+05:30,WinEventLog:Security,"12/28/2026 10:15:35 AM
+LogName=Security
+EventCode=4720
+ComputerName=KSHITIJ
+SourceName=Microsoft Windows security auditing.
+Type=Information
+Keywords=Audit Success
+Message=A user account was created.
+
+Subject:
+	Security ID:		S-1-5-21-REDACTED-1001
+	Account Name:		kshit
+	Account Domain:		KSHITIJ
+	Logon ID:		0x4A2B1
+
+New Account:
+	Security ID:		S-1-5-21-REDACTED-1007
+	Account Name:		socv2test
+	Account Domain:		KSHITIJ
+"
+2026-12-28T10:15:35.590+05:30,WinEventLog:Microsoft-Windows-Sysmon/Operational,"12/28/2026 10:15:35 AM
+LogName=Microsoft-Windows-Sysmon/Operational
+EventCode=1
+EventType=4
+ComputerName=KSHITIJ
+SourceName=Microsoft-Windows-Sysmon
+Type=Information
+Message=Process Create:
+RuleName: -
+Image: C:\Windows\System32\schtasks.exe
+CommandLine: ""C:\WINDOWS\system32\schtasks.exe"" /create /tn socv2task /tr ""cmd.exe /c whoami"" /sc once /st 23:59
+User: KSHITIJ\kshit
+ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+"
+2026-12-28T10:15:35.657+05:30,WinEventLog:Microsoft-Windows-Sysmon/Operational,"12/28/2026 10:15:35 AM
+LogName=Microsoft-Windows-Sysmon/Operational
+EventCode=1
+EventType=4
+ComputerName=KSHITIJ
+SourceName=Microsoft-Windows-Sysmon
+Type=Information
+Message=Process Create:
+RuleName: -
+Image: C:\Windows\System32\schtasks.exe
+CommandLine: ""C:\WINDOWS\system32\schtasks.exe"" /delete /tn socv2task /f
+User: KSHITIJ\kshit
+ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+"
+2026-12-28T10:15:35.722+05:30,WinEventLog:Microsoft-Windows-Sysmon/Operational,"12/28/2026 10:15:35 AM
+LogName=Microsoft-Windows-Sysmon/Operational
+EventCode=13
+EventType=4
+ComputerName=KSHITIJ
+SourceName=Microsoft-Windows-Sysmon
+Type=Information
+Message=Registry value set:
+RuleName: -
+EventType: SetValue
+Image: C:\WINDOWS\system32\reg.exe
+TargetObject: HKU\S-1-5-21-REDACTED-1001\Software\Microsoft\Windows\CurrentVersion\Run\socv2run
+Details: cmd.exe /c whoami
+User: KSHITIJ\kshit
+"
+2026-12-28T10:15:35.793+05:30,WinEventLog:Security,"12/28/2026 10:15:35 AM
+LogName=Security
+EventCode=4625
+ComputerName=KSHITIJ
+Keywords=Audit Failure
+Message=An account failed to log on.
+
+Subject:
+	Security ID:		S-1-5-21-REDACTED-1001
+	Account Name:		kshit
+	Account Domain:		KSHITIJ
+
+Logon Type:			2
+
+Account For Which Logon Failed:
+	Security ID:		S-1-0-0
+	Account Name:		socv2fake
+	Account Domain:		-
+
+Failure Information:
+	Failure Reason:		Unknown user name or bad password.
+
+Process Information:
+	Caller Process Name:	-
+
+Network Information:
+	Workstation Name:	-
+	Source Network Address:	-
+"
+2026-12-28T10:15:50.168+05:30,WinEventLog:Security,"12/28/2026 10:15:35 AM
+LogName=Security
+EventCode=4625
+ComputerName=KSHITIJ
+Keywords=Audit Failure
+Message=An account failed to log on.
+
+Subject:
+	Security ID:		S-1-5-21-REDACTED-1001
+	Account Name:		kshit
+	Account Domain:		KSHITIJ
+
+Logon Type:			2
+
+Account For Which Logon Failed:
+	Security ID:		S-1-0-0
+	Account Name:		socv2fake
+	Account Domain:		-
+
+Failure Information:
+	Failure Reason:		Unknown user name or bad password.
+
+Process Information:
+	Caller Process Name:	-
+
+Network Information:
+	Workstation Name:	-
+	Source Network Address:	-
+"
+2026-12-28T10:15:52.304+05:30,WinEventLog:Security,"12/28/2026 10:15:35 AM
+LogName=Security
+EventCode=4625
+ComputerName=KSHITIJ
+Keywords=Audit Failure
+Message=An account failed to log on.
+
+Subject:
+	Security ID:		S-1-5-21-REDACTED-1001
+	Account Name:		kshit
+	Account Domain:		KSHITIJ
+
+Logon Type:			2
+
+Account For Which Logon Failed:
+	Security ID:		S-1-0-0
+	Account Name:		socv2fake
+	Account Domain:		-
+
+Failure Information:
+	Failure Reason:		Unknown user name or bad password.
+
+Process Information:
+	Caller Process Name:	-
+
+Network Information:
+	Workstation Name:	-
+	Source Network Address:	-
+"
+2026-12-28T10:15:54.384+05:30,WinEventLog:Security,"12/28/2026 10:15:35 AM
+LogName=Security
+EventCode=4625
+ComputerName=KSHITIJ
+Keywords=Audit Failure
+Message=An account failed to log on.
+
+Subject:
+	Security ID:		S-1-5-21-REDACTED-1001
+	Account Name:		kshit
+	Account Domain:		KSHITIJ
+
+Logon Type:			2
+
+Account For Which Logon Failed:
+	Security ID:		S-1-0-0
+	Account Name:		socv2fake
+	Account Domain:		-
+
+Failure Information:
+	Failure Reason:		Unknown user name or bad password.
+
+Process Information:
+	Caller Process Name:	-
+
+Network Information:
+	Workstation Name:	-
+	Source Network Address:	-
+"
+2026-12-28T10:15:56.501+05:30,WinEventLog:Security,"12/28/2026 10:15:35 AM
+LogName=Security
+EventCode=4625
+ComputerName=KSHITIJ
+Keywords=Audit Failure
+Message=An account failed to log on.
+
+Subject:
+	Security ID:		S-1-5-21-REDACTED-1001
+	Account Name:		kshit
+	Account Domain:		KSHITIJ
+
+Logon Type:			2
+
+Account For Which Logon Failed:
+	Security ID:		S-1-0-0
+	Account Name:		socv2fake
+	Account Domain:		-
+
+Failure Information:
+	Failure Reason:		Unknown user name or bad password.
+
+Process Information:
+	Caller Process Name:	-
+
+Network Information:
+	Workstation Name:	-
+	Source Network Address:	-
+"
+2026-12-28T10:15:58.591+05:30,WinEventLog:Security,"12/28/2026 10:15:35 AM
+LogName=Security
+EventCode=4625
+ComputerName=KSHITIJ
+Keywords=Audit Failure
+Message=An account failed to log on.
+
+Subject:
+	Security ID:		S-1-5-21-REDACTED-1001
+	Account Name:		kshit
+	Account Domain:		KSHITIJ
+
+Logon Type:			2
+
+Account For Which Logon Failed:
+	Security ID:		S-1-0-0
+	Account Name:		socv2fake
+	Account Domain:		-
+
+Failure Information:
+	Failure Reason:		Unknown user name or bad password.
+
+Process Information:
+	Caller Process Name:	-
+
+Network Information:
+	Workstation Name:	-
+	Source Network Address:	-
+"
+2026-12-28T10:16:00.704+05:30,WinEventLog:Security,"12/28/2026 10:15:35 AM
+LogName=Security
+EventCode=4625
+ComputerName=KSHITIJ
+Keywords=Audit Failure
+Message=An account failed to log on.
+
+Subject:
+	Security ID:		S-1-5-21-REDACTED-1001
+	Account Name:		kshit
+	Account Domain:		KSHITIJ
+
+Logon Type:			2
+
+Account For Which Logon Failed:
+	Security ID:		S-1-0-0
+	Account Name:		socv2fake
+	Account Domain:		-
+
+Failure Information:
+	Failure Reason:		Unknown user name or bad password.
+
+Process Information:
+	Caller Process Name:	-
+
+Network Information:
+	Workstation Name:	-
+	Source Network Address:	-
+"
+2026-12-28T10:16:02.792+05:30,WinEventLog:Security,"12/28/2026 10:15:35 AM
+LogName=Security
+EventCode=4625
+ComputerName=KSHITIJ
+Keywords=Audit Failure
+Message=An account failed to log on.
+
+Subject:
+	Security ID:		S-1-5-21-REDACTED-1001
+	Account Name:		kshit
+	Account Domain:		KSHITIJ
+
+Logon Type:			2
+
+Account For Which Logon Failed:
+	Security ID:		S-1-0-0
+	Account Name:		socv2fake
+	Account Domain:		-
+
+Failure Information:
+	Failure Reason:		Unknown user name or bad password.
+
+Process Information:
+	Caller Process Name:	-
+
+Network Information:
+	Workstation Name:	-
+	Source Network Address:	-
+"

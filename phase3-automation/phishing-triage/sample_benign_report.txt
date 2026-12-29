@@ -1,0 +1,19 @@
+File:        sample_benign.eml
+From:        Example Co Newsletter <news@newsletter.example.org>
+Reply-To:    -
+Return-Path: <news@newsletter.example.org>
+Subject:     December product update
+Date:        Fri, 25 Dec 2026 10:00:00 +0530
+
+Authentication: SPF=pass  DKIM=pass  DMARC=pass
+
+Links:
+  hxxps://newsletter[.]example[.]org/updates/december
+
+Attachments:
+  none
+
+Findings:
+  none
+
+Score: 0   Verdict: LOW RISK

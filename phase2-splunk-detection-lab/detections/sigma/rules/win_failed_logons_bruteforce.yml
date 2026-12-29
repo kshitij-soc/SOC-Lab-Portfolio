@@ -1,0 +1,37 @@
+title: Failed Logon
+name: failed_logon
+id: 1d2f5d8c-7239-4124-a2dd-682f57eb7f34
+status: experimental
+description: Base rule for a failed logon (Windows Security event 4625). Used by the correlation rule below.
+author: Kshitij Rajesh Randhire
+date: 2026/12/29
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+    condition: selection
+level: low
+---
+title: Five Or More Failed Logons For One Account
+id: 99cdfedb-4e69-4bcf-9356-28c642b15a1c
+status: experimental
+description: Detects 5 or more failed logons for the same account within 5 minutes.
+references:
+    - https://attack.mitre.org/techniques/T1110/
+author: Kshitij Rajesh Randhire
+date: 2026/12/29
+tags:
+    - attack.credential_access
+    - attack.t1110
+correlation:
+    type: event_count
+    rules:
+        - failed_logon
+    group-by:
+        - TargetUserName
+    timespan: 5m
+    condition:
+        gte: 5
+level: high
